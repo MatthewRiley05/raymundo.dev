@@ -1,11 +1,5 @@
 "use client";
 
-import {
-    PreviewLinkCard,
-    PreviewLinkCardContent,
-    PreviewLinkCardImage,
-    PreviewLinkCardTrigger,
-} from "@/components/animate-ui/components/radix/preview-link-card";
 import { TEXT_SIZE } from "@/components/stack/cardSpacing";
 import SimpleCardLayout from "@/components/stack/SimpleCardLayout";
 import { CardDescription } from "@/components/ui/card";
@@ -30,9 +24,9 @@ export default function HomeCardFront() {
                     />
 
                     <div className="flex flex-col gap-1 text-left">
-                        <span className="text-2xl max-[360px]:text-xl sm:text-lg md:text-xl lg:text-2xl xl:text-3xl 2xl:text-3xl leading-tight font-semibold">
+                        <h1 className="text-2xl max-[360px]:text-xl sm:text-lg md:text-xl lg:text-2xl xl:text-3xl 2xl:text-3xl leading-tight font-semibold">
                             Matthew Riley Chun Raymundo
-                        </span>
+                        </h1>
 
                         <CardDescription className="text-sm sm:text-xs md:text-sm lg:text-base xl:text-base 2xl:text-lg text-muted-foreground">
                             Software Developer
@@ -61,34 +55,26 @@ export default function HomeCardFront() {
 
                     <p className={TEXT_SIZE.homeBody + " lg:hidden"}>
                         BSc (Hons) Fintech &amp; AI @{" "}
-                        <PreviewLinkCard href="https://www.polyu.edu.hk/en/">
-                            <PreviewLinkCardTrigger
-                                className="font-medium underline hover:text-foreground/80"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                HK PolyU
-                            </PreviewLinkCardTrigger>
-                            <PreviewLinkCardContent>
-                                <PreviewLinkCardImage alt="The Hong Kong Polytechnic University" />
-                            </PreviewLinkCardContent>
-                        </PreviewLinkCard>
+                        <a
+                            href="https://www.polyu.edu.hk/en/"
+                            className="font-medium underline hover:text-foreground/80"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            HK PolyU
+                        </a>
                     </p>
 
                     <p className={TEXT_SIZE.homeBody + " hidden lg:block"}>
                         BSc (Hons) Financial Technology &amp; Artificial Intelligence @{" "}
-                        <PreviewLinkCard href="https://www.polyu.edu.hk/en/">
-                            <PreviewLinkCardTrigger
-                                className="font-medium underline hover:text-foreground/80"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                The Hong Kong Polytechnic University
-                            </PreviewLinkCardTrigger>
-                            <PreviewLinkCardContent>
-                                <PreviewLinkCardImage alt="The Hong Kong Polytechnic University" />
-                            </PreviewLinkCardContent>
-                        </PreviewLinkCard>
+                        <a
+                            href="https://www.polyu.edu.hk/en/"
+                            className="font-medium underline hover:text-foreground/80"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            The Hong Kong Polytechnic University
+                        </a>
                     </p>
 
                     <HyperText className={"self-start inline-block " + TEXT_SIZE.homeBody + " py-0 overflow-hidden"}>
@@ -96,12 +82,13 @@ export default function HomeCardFront() {
                     </HyperText>
 
                     <p className={TEXT_SIZE.homeBody}>
-                        <span className="font-medium">Now:</span> Looking for my next destination
+                        <span className="font-medium">Now: </span> Building practical tech in sustainability &amp;
+                        circular economies
                     </p>
                 </div>
             }
             bottomLeft={<span className="font-mono uppercase tracking-[0.28em]">Matthew Raymundo</span>}
-            bottomRight={<span className="max-[360px]:hidden">v2026.05 · next.js / react</span>}
+            bottomRight={<span className="max-[360px]:hidden">v2026.12 · next.js / react</span>}
         />
     );
 }

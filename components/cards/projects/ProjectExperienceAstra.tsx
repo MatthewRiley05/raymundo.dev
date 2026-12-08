@@ -22,8 +22,8 @@ export function ProjectAstraBack() {
         <ExperienceCardBack
             highlights={["Created an AI-powered chatbot with financial data integration."]}
             images={[
-                { src: "/Gallery/Astra/Astra_Home.png", alt: "Astra Home" },
-                { src: "/Gallery/Astra/Astra_Chat.png", alt: "Astra Chat" },
+                { src: "/Gallery/Astra/Astra_Home.webp", alt: "Astra Home" },
+                { src: "/Gallery/Astra/Astra_Chat.webp", alt: "Astra Chat" },
             ]}
             cardLabel="Project Experience"
         />

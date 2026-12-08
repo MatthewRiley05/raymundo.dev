@@ -1,8 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { motion, useMotionValue, useTransform, animate } from "motion/react";
-import { useEffect } from "react";
+import { motion, useMotionValue, useTransform, animate, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
 
 function isInteractiveTarget(target: EventTarget | null) {
     if (!(target instanceof HTMLElement)) return false;
@@ -19,7 +19,9 @@ type Props = {
 };
 
 export default function FlippableCard({ flipped, onToggle, front, back, className, enabled = true }: Props) {
-    const rot = useMotionValue(0);
+    const prefersReducedMotion = useReducedMotion();
+    const [hasFlippedOnce, setHasFlippedOnce] = useState(flipped);
+    const rot = useMotionValue(flipped ? 180 : 0);
 
     const scale = useTransform(rot, [0, 90, 180], [1, 1.02, 1]);
     const shadow = useTransform(
@@ -34,18 +36,23 @@ export default function FlippableCard({ flipped, onToggle, front, back, classNam
 
     const backShineOpacity = useTransform(rot, [75, 105, 145, 180], [0.0, 0.08, 0.25, 0.0]);
 
+    if (flipped && !hasFlippedOnce) {
+        setHasFlippedOnce(true);
+    }
+
     useEffect(() => {
         animate(rot, flipped ? 180 : 0, {
-            duration: 1.2,
+            duration: prefersReducedMotion ? 0.01 : 1.2,
             ease: [0.16, 1, 0.3, 1],
         });
-    }, [flipped, rot]);
+    }, [flipped, prefersReducedMotion, rot]);
 
     return (
         <div
             role="button"
             tabIndex={0}
             aria-expanded={flipped}
+            aria-label={flipped ? "Flip card to front" : "Flip card to back"}
             onClick={(e) => {
                 if (!enabled) return;
                 if (isInteractiveTarget(e.target)) return;
@@ -53,6 +60,7 @@ export default function FlippableCard({ flipped, onToggle, front, back, classNam
             }}
             onKeyDown={(e) => {
                 if (!enabled) return;
+                if (isInteractiveTarget(e.target)) return;
                 if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     onToggle();
@@ -63,7 +71,7 @@ export default function FlippableCard({ flipped, onToggle, front, back, classNam
             <motion.div
                 style={{
                     rotateY: rot,
-                    scale,
+                    scale: prefersReducedMotion ? 1 : scale,
                     boxShadow: shadow,
                     transformStyle: "preserve-3d",
                     willChange: "transform",
@@ -72,31 +80,39 @@ export default function FlippableCard({ flipped, onToggle, front, back, classNam
             >
                 <div
                     className="absolute inset-0 [backface-visibility:hidden]"
+                    aria-hidden={flipped || undefined}
+                    inert={flipped || undefined}
                     style={{ pointerEvents: flipped ? "none" : "auto" }}
                 >
                     <div className="relative w-full h-full overflow-hidden rounded-xl">
                         {front}
-                        <motion.div
-                            style={{ x: shineX, opacity: frontShineOpacity }}
-                            className="pointer-events-none absolute inset-0 z-50 mix-blend-screen"
-                        >
-                            <div className="absolute inset-0 bg-[linear-gradient(110deg,transparent,rgba(255,255,255,0.42),rgba(255,255,255,0.14),transparent)]" />
-                        </motion.div>
+                        {!prefersReducedMotion && (
+                            <motion.div
+                                style={{ x: shineX, opacity: frontShineOpacity }}
+                                className="pointer-events-none absolute inset-0 z-50 mix-blend-screen"
+                            >
+                                <div className="absolute inset-0 bg-[linear-gradient(110deg,transparent,rgba(255,255,255,0.42),rgba(255,255,255,0.14),transparent)]" />
+                            </motion.div>
+                        )}
                     </div>
                 </div>
 
                 <div
                     className="absolute inset-0 [transform:rotateY(180deg)] [backface-visibility:hidden]"
+                    aria-hidden={!flipped || undefined}
+                    inert={!flipped || undefined}
                     style={{ pointerEvents: flipped ? "auto" : "none" }}
                 >
                     <div className="relative w-full h-full overflow-hidden rounded-xl">
-                        {back}
-                        <motion.div
-                            style={{ x: shineX, opacity: backShineOpacity }}
-                            className="pointer-events-none absolute inset-0 z-50 mix-blend-screen"
-                        >
-                            <div className="absolute inset-0 bg-[linear-gradient(110deg,transparent,rgba(255,255,255,0.38),rgba(255,255,255,0.12),transparent)]" />
-                        </motion.div>
+                        {hasFlippedOnce ? back : null}
+                        {!prefersReducedMotion && (
+                            <motion.div
+                                style={{ x: shineX, opacity: backShineOpacity }}
+                                className="pointer-events-none absolute inset-0 z-50 mix-blend-screen"
+                            >
+                                <div className="absolute inset-0 bg-[linear-gradient(110deg,transparent,rgba(255,255,255,0.38),rgba(255,255,255,0.12),transparent)]" />
+                            </motion.div>
+                        )}
                     </div>
                 </div>
             </motion.div>

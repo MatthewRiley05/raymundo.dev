@@ -11,7 +11,7 @@ export function ProjectFlavorFlickFront() {
             subtitle="Full-Stack Developer"
             date="January 2026"
             location="Hong Kong SAR"
-            tags={["Flutter", "Dart", "Google Maps API"]}
+            tags={["Flutter", "Dart", "OAuth", "Google Maps API"]}
             cardLabel="Project Experience"
         />
     );
@@ -21,9 +21,10 @@ export function ProjectFlavorFlickBack() {
     return (
         <ExperienceCardBack
             highlights={[
-                "Developed a Material Design Flutter app that parses an OpenRice user's public bookmarks and presents restaurants as swipeable cards, sorted by proximity via device location and Google Maps API.",
+                "Built a Material Design Flutter app using OAuth to pull OpenRice bookmarks into swipeable restaurant cards.",
+                "Added filtering options and real-time proximity sorting via device location and Google Maps API.",
             ]}
-            images={[{ src: "/Gallery/FlavorFlick/FlavorFlick.png", alt: "FlavorFlick Home" }]}
+            images={[{ src: "/Gallery/FlavorFlick/FlavorFlick.webp", alt: "FlavorFlick Home" }]}
             cardLabel="Project Experience"
         />
     );

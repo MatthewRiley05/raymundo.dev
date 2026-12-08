@@ -28,7 +28,7 @@ export function WorkExperienceTapAwayBack() {
                 "Integrated asset-tracking workflows with on-site teams and produced enterprise demo media.",
                 "Represented TapAway at ReThink HK 2026, pitching its circular economy solutions.",
             ]}
-            images={[{ src: "/Gallery/TapAway/TapAwayDashboard.png", alt: "TapAway Dashboard" }]}
+            images={[{ src: "/Gallery/TapAway/TapAwayDashboard.webp", alt: "TapAway Dashboard" }]}
             cardLabel="Work Experience"
         />
     );

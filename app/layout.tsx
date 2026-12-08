@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -16,9 +16,18 @@ const geistMono = Geist_Mono({
 
 const siteUrl = "https://raymundo.dev";
 
+export const viewport: Viewport = {
+    themeColor: "#000000",
+    colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
+    metadataBase: new URL(siteUrl),
     title: "Matthew Raymundo",
     description: "Software Developer - Building minimal and practical tools",
+    alternates: {
+        canonical: "/",
+    },
     openGraph: {
         title: "Matthew Raymundo",
         description: "Software Developer - Building minimal and practical tools",
@@ -32,7 +41,7 @@ export const metadata: Metadata = {
                 alt: "Matthew Raymundo - Software Developer",
             },
         ],
-        locale: "en-US",
+        locale: "en_US",
         type: "website",
     },
     twitter: {
@@ -43,6 +52,21 @@ export const metadata: Metadata = {
     },
 };
 
+const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Matthew Riley Chun Raymundo",
+    alternateName: "Matthew Raymundo",
+    url: siteUrl,
+    jobTitle: "Software Developer",
+    alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "The Hong Kong Polytechnic University",
+        url: "https://www.polyu.edu.hk/en/",
+    },
+    sameAs: ["https://github.com/MatthewRiley05", "https://www.linkedin.com/in/matthewriley05"],
+};
+
 export default function RootLayout({
     children,
 }: Readonly<{
@@ -50,15 +74,8 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className="dark" suppressHydrationWarning>
-            <head>
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-                <link
-                    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&display=swap"
-                    rel="stylesheet"
-                />
-            </head>
             <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
                 {children}
                 <Analytics />
                 <SpeedInsights />

@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { StackCard } from "@/components/stack/types";
 import FlippableCard from "@/components/stack/FlippableCard";
-import { motion, useMotionValue, useTransform, animate, useDragControls } from "motion/react";
+import { motion, useMotionValue, useTransform, animate, useDragControls, useReducedMotion } from "motion/react";
 
 type Swiped = { card: StackCard; dir: 1 | -1; fromX: number; wasFlipped: boolean; version: number };
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const DECK_TWEEN = { type: "tween" as const, duration: 0.42, ease: EASE };
+const REDUCED_TWEEN = { type: "tween" as const, duration: 0.01 };
 const SNAP_BACK = {
     type: "spring" as const,
     stiffness: 420,
@@ -27,13 +28,17 @@ export default function CardStack({
     maxVisible = 5,
     activeIndex,
     onActiveIndexChange,
+    onUserInteract,
 }: {
     cards: StackCard[];
     maxVisible?: number;
     activeIndex?: number;
     onActiveIndexChange?: (index: number) => void;
+    onUserInteract?: () => void;
 }) {
+    const prefersReducedMotion = useReducedMotion();
     const [order, setOrder] = useState<StackCard[]>(cards);
+    const [prevActiveIndex, setPrevActiveIndex] = useState<number | undefined>(activeIndex);
     const [flipped, setFlipped] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
     const [swiped, setSwiped] = useState<Swiped | null>(null);
@@ -45,12 +50,27 @@ export default function CardStack({
     const swipedRef = useRef<Swiped | null>(null);
     const swipeVersionRef = useRef(0);
     const [frameW, setFrameW] = useState(1000);
-    const prevActiveIndex = useRef<number | undefined>(undefined);
     const flippedRef = useRef(flipped);
 
     useEffect(() => {
         flippedRef.current = flipped;
     }, [flipped]);
+
+    const topCardId = order[0]?.id;
+    const topOriginalIndex = useMemo(() => {
+        if (!topCardId) return 0;
+        const idx = cards.findIndex((c) => c.id === topCardId);
+        return idx >= 0 ? idx : 0;
+    }, [cards, topCardId]);
+
+    const notifyIndex = useCallback(
+        (card: StackCard | undefined) => {
+            if (!card || !onActiveIndexChange) return;
+            const idx = cards.findIndex((c) => c.id === card.id);
+            if (idx >= 0) onActiveIndexChange(idx);
+        },
+        [cards, onActiveIndexChange],
+    );
 
     const navigateToCard = useCallback(
         (index: number) => {
@@ -60,11 +80,15 @@ export default function CardStack({
             const before = cards.slice(0, index);
             setOrder([targetCard, ...after, ...before]);
             setFlipped(false);
+            setSwiped(null);
+            setStage(null);
+            swipedRef.current = null;
+            onActiveIndexChange?.(index);
         },
-        [cards],
+        [cards, onActiveIndexChange],
     );
 
-    // Listen for dock navigation events from DockNavigation component
+    // Listen for dockNavigate events (e.g., SkillsCardBack "Deal from top")
     useEffect(() => {
         const handleDockNavigate = (e: CustomEvent<{ index: number }>) => {
             navigateToCard(e.detail.index);
@@ -74,13 +98,27 @@ export default function CardStack({
         return () => window.removeEventListener("dockNavigate", handleDockNavigate as EventListener);
     }, [navigateToCard]);
 
-    // Handle external activeIndex changes from dock navigation
+    // Sync external activeIndex changes (e.g., Dock clicks or initial URL hash)
+    if (activeIndex !== prevActiveIndex) {
+        setPrevActiveIndex(activeIndex);
+        if (activeIndex !== undefined && activeIndex !== topOriginalIndex) {
+            const targetCard = cards[activeIndex];
+            if (targetCard) {
+                const after = cards.slice(activeIndex + 1);
+                const before = cards.slice(0, activeIndex);
+                setOrder([targetCard, ...after, ...before]);
+                setFlipped(false);
+                setSwiped(null);
+                setStage(null);
+            }
+        }
+    }
+
     useEffect(() => {
-        if (activeIndex === undefined || activeIndex === prevActiveIndex.current) return;
-        prevActiveIndex.current = activeIndex;
-        navigateToCard(activeIndex);
-        onActiveIndexChange?.(activeIndex);
-    }, [activeIndex, navigateToCard, onActiveIndexChange]);
+        if (swiped === null) {
+            swipedRef.current = null;
+        }
+    }, [swiped]);
 
     useEffect(() => {
         const el = containerRef.current;
@@ -108,8 +146,20 @@ export default function CardStack({
             const top = order[0];
             if (!top) return;
 
+            onUserInteract?.();
             swipeVersionRef.current += 1;
             const fromX = x.get();
+
+            if (prefersReducedMotion) {
+                const rest = order.slice(1);
+                const nextOrder = [...rest, top];
+                setOrder(nextOrder);
+                setFlipped(false);
+                setIsDragging(false);
+                x.set(0);
+                notifyIndex(nextOrder[0]);
+                return;
+            }
 
             if (swipedRef.current) {
                 const old = swipedRef.current;
@@ -119,6 +169,7 @@ export default function CardStack({
                 });
             }
 
+            const nextTop = order[1];
             setOrder((prev) => prev.slice(1));
 
             const next = { card: top, dir, fromX, wasFlipped, version: swipeVersionRef.current };
@@ -128,11 +179,35 @@ export default function CardStack({
             setFlipped(false);
             setIsDragging(false);
             x.set(0);
+            notifyIndex(nextTop);
         },
-        [order, x],
+        [notifyIndex, onUserInteract, order, prefersReducedMotion, x],
     );
 
-    // Keyboard: left/right arrows swipe the top card, Space flips it.
+    const goPrev = useCallback(() => {
+        if (order.length < 2) return;
+        onUserInteract?.();
+
+        let baseOrder = order;
+        if (swipedRef.current) {
+            const old = swipedRef.current;
+            const withoutOld = baseOrder.filter((c) => c.id !== old.card.id);
+            baseOrder = [...withoutOld, old.card];
+            swipedRef.current = null;
+            setSwiped(null);
+            setStage(null);
+        }
+
+        const last = baseOrder[baseOrder.length - 1];
+        const nextOrder = [last, ...baseOrder.slice(0, -1)];
+        setOrder(nextOrder);
+        setFlipped(false);
+        setIsDragging(false);
+        x.set(0);
+        notifyIndex(last);
+    }, [notifyIndex, onUserInteract, order, x]);
+
+    // Keyboard: ArrowRight advances to next card, ArrowLeft goes to previous card, Space flips top card.
     useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -143,10 +218,17 @@ export default function CardStack({
             const top = order[0];
             if (!top) return;
 
-            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            if (e.key === "ArrowRight") {
                 if (startPtRef.current) return;
                 e.preventDefault();
-                startSwipe(e.key === "ArrowRight" ? 1 : -1, flippedRef.current);
+                startSwipe(1, flippedRef.current);
+                return;
+            }
+
+            if (e.key === "ArrowLeft") {
+                if (startPtRef.current) return;
+                e.preventDefault();
+                goPrev();
                 return;
             }
 
@@ -155,13 +237,14 @@ export default function CardStack({
                 if (target?.closest('a, button, [role="button"], [role="link"]')) return;
                 if (swipedRef.current) return;
                 e.preventDefault();
+                onUserInteract?.();
                 setFlipped((v) => !v);
             }
         };
 
         window.addEventListener("keydown", onKeyDown);
         return () => window.removeEventListener("keydown", onKeyDown);
-    }, [order, startSwipe]);
+    }, [goPrev, onUserInteract, order, startSwipe]);
 
     const finishEnter = () => {
         const card = swipedRef.current;
@@ -214,7 +297,9 @@ export default function CardStack({
                             }}
                             initial={{ y, scale, opacity }}
                             animate={{ y, scale, opacity }}
-                            transition={freezeDeck ? { duration: 0 } : DECK_TWEEN}
+                            transition={
+                                freezeDeck ? { duration: 0 } : prefersReducedMotion ? REDUCED_TWEEN : DECK_TWEEN
+                            }
                             drag={isTop ? "x" : false}
                             dragControls={dragControls}
                             dragListener={false}
@@ -264,6 +349,7 @@ export default function CardStack({
                         >
                             <div
                                 className="w-full h-full"
+                                aria-hidden={!isTop || undefined}
                                 style={{
                                     pointerEvents: isTop ? "auto" : "none",
                                     transform: !isTop ? `translateX(${xOffset}px)` : undefined,
@@ -274,6 +360,7 @@ export default function CardStack({
                                         flipped={flipped}
                                         onToggle={() => {
                                             if (movedRef.current) return;
+                                            onUserInteract?.();
                                             setFlipped((v) => !v);
                                         }}
                                         enabled={!isDragging}
