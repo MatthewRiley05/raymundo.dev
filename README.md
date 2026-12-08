@@ -1,4 +1,3 @@
-
 # raymundo.dev
 
 Personal website for **Matthew Riley Chun Raymundo**, built around an interactive, flippable business-card stack over a custom single-pass WebGL Bayer dither backdrop.
