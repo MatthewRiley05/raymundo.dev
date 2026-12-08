@@ -21,7 +21,8 @@ export function ProjectMorphePatchesBack() {
     return (
         <ExperienceCardBack
             highlights={[
-                "Patched a live wallpaper application to provide compatibility with the latest Android versions, ensuring continued functionality and user experience.",
+                "Patched Xiaomi Super Wallpapers (Earth, Mars, Saturn, Snowy Mountain, and more) to restore compatibility on the latest Android versions.",
+                "Built and maintained patches for personal use and community requests.",
             ]}
             images={[
                 {

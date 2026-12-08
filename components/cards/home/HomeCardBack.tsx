@@ -2,12 +2,6 @@
 
 import { useState } from "react";
 import { MdCheck } from "react-icons/md";
-import {
-    PreviewLinkCard,
-    PreviewLinkCardContent,
-    PreviewLinkCardImage,
-    PreviewLinkCardTrigger,
-} from "@/components/animate-ui/components/radix/preview-link-card";
 import SimpleCardLayout from "@/components/stack/SimpleCardLayout";
 import { TEXT_SIZE } from "@/components/stack/cardSpacing";
 
@@ -36,18 +30,14 @@ export default function HomeCardBack() {
                         <div className={"font-mono uppercase tracking-[0.22em] leading-none " + TEXT_SIZE.label}>
                             Website
                         </div>
-                        <PreviewLinkCard href="https://raymundo.dev">
-                            <PreviewLinkCardTrigger
-                                className={TEXT_SIZE.frontBody + " font-medium underline hover:text-foreground/80"}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                raymundo.dev
-                            </PreviewLinkCardTrigger>
-                            <PreviewLinkCardContent>
-                                <PreviewLinkCardImage alt="raymundo.dev" />
-                            </PreviewLinkCardContent>
-                        </PreviewLinkCard>
+                        <a
+                            href="https://raymundo.dev"
+                            className={TEXT_SIZE.frontBody + " font-medium underline hover:text-foreground/80"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            raymundo.dev
+                        </a>
                     </div>
                     <div>
                         <div className={"font-mono uppercase tracking-[0.22em] leading-none " + TEXT_SIZE.label}>
@@ -91,20 +81,14 @@ export default function HomeCardBack() {
                         </div>
                         <ul className={TEXT_SIZE.frontBody + " list-disc pl-5 space-y-0 font-medium"}>
                             <li>
-                                <PreviewLinkCard href="https://github.com/MatthewRiley05">
-                                    <PreviewLinkCardTrigger
-                                        className={
-                                            TEXT_SIZE.frontBody + " font-medium underline hover:text-foreground/80"
-                                        }
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        GitHub
-                                    </PreviewLinkCardTrigger>
-                                    <PreviewLinkCardContent>
-                                        <PreviewLinkCardImage alt="GitHub - Matthew Raymundo" />
-                                    </PreviewLinkCardContent>
-                                </PreviewLinkCard>
+                                <a
+                                    href="https://github.com/MatthewRiley05"
+                                    className="underline hover:text-foreground/80"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    GitHub
+                                </a>
                             </li>
                             <li>
                                 <a

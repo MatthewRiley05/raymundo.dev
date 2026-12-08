@@ -254,7 +254,9 @@ export default function Dither({
                 canvas.width = width;
                 canvas.height = height;
                 gl.viewport(0, 0, width, height);
+                return true;
             }
+            return false;
         };
 
         const renderFrame = (now: number) => {
@@ -319,8 +321,7 @@ export default function Dither({
         };
 
         const ro = new ResizeObserver(() => {
-            resize();
-            if (propsRef.current.disableAnimation) {
+            if (resize()) {
                 renderFrame(performance.now());
             }
         });

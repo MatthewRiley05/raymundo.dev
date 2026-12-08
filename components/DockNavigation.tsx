@@ -55,7 +55,7 @@ export default function DockNavigation({
                                 </button>
                                 <span
                                     role="tooltip"
-                                    className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border/70 bg-background/90 px-2 py-0.5 font-mono text-[0.6875rem] text-foreground opacity-0 shadow-sm backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+                                    className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border/70 bg-background/90 px-2 py-0.5 font-mono text-[0.6875rem] text-foreground opacity-0 shadow-sm backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100"
                                 >
                                     {item.label}
                                 </span>

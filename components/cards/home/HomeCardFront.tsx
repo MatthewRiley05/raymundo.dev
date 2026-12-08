@@ -1,11 +1,5 @@
 "use client";
 
-import {
-    PreviewLinkCard,
-    PreviewLinkCardContent,
-    PreviewLinkCardImage,
-    PreviewLinkCardTrigger,
-} from "@/components/animate-ui/components/radix/preview-link-card";
 import { TEXT_SIZE } from "@/components/stack/cardSpacing";
 import SimpleCardLayout from "@/components/stack/SimpleCardLayout";
 import { CardDescription } from "@/components/ui/card";
@@ -61,34 +55,26 @@ export default function HomeCardFront() {
 
                     <p className={TEXT_SIZE.homeBody + " lg:hidden"}>
                         BSc (Hons) Fintech &amp; AI @{" "}
-                        <PreviewLinkCard href="https://www.polyu.edu.hk/en/">
-                            <PreviewLinkCardTrigger
-                                className="font-medium underline hover:text-foreground/80"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                HK PolyU
-                            </PreviewLinkCardTrigger>
-                            <PreviewLinkCardContent>
-                                <PreviewLinkCardImage alt="The Hong Kong Polytechnic University" />
-                            </PreviewLinkCardContent>
-                        </PreviewLinkCard>
+                        <a
+                            href="https://www.polyu.edu.hk/en/"
+                            className="font-medium underline hover:text-foreground/80"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            HK PolyU
+                        </a>
                     </p>
 
                     <p className={TEXT_SIZE.homeBody + " hidden lg:block"}>
                         BSc (Hons) Financial Technology &amp; Artificial Intelligence @{" "}
-                        <PreviewLinkCard href="https://www.polyu.edu.hk/en/">
-                            <PreviewLinkCardTrigger
-                                className="font-medium underline hover:text-foreground/80"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                The Hong Kong Polytechnic University
-                            </PreviewLinkCardTrigger>
-                            <PreviewLinkCardContent>
-                                <PreviewLinkCardImage alt="The Hong Kong Polytechnic University" />
-                            </PreviewLinkCardContent>
-                        </PreviewLinkCard>
+                        <a
+                            href="https://www.polyu.edu.hk/en/"
+                            className="font-medium underline hover:text-foreground/80"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            The Hong Kong Polytechnic University
+                        </a>
                     </p>
 
                     <HyperText className={"self-start inline-block " + TEXT_SIZE.homeBody + " py-0 overflow-hidden"}>

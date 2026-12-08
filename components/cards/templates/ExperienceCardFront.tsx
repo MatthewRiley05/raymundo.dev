@@ -6,12 +6,6 @@ import type { ReactNode } from "react";
 import { CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { TEXT_SIZE, LOGO_SIZE } from "@/components/stack/cardSpacing";
-import {
-    PreviewLinkCard,
-    PreviewLinkCardContent,
-    PreviewLinkCardImage,
-    PreviewLinkCardTrigger,
-} from "@/components/animate-ui/components/radix/preview-link-card";
 
 type Props = {
     title: string;
@@ -73,18 +67,14 @@ export default function ExperienceCardFront({
                         </div>
                     )}
                     {link ? (
-                        <PreviewLinkCard href={link}>
-                            <PreviewLinkCardTrigger
-                                className="text-[1.625rem] max-[360px]:text-2xl sm:text-xl md:text-xl lg:text-2xl xl:text-3xl leading-tight hover:underline font-semibold"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                {title}
-                            </PreviewLinkCardTrigger>
-                            <PreviewLinkCardContent>
-                                <PreviewLinkCardImage alt={title} />
-                            </PreviewLinkCardContent>
-                        </PreviewLinkCard>
+                        <a
+                            href={link}
+                            className="text-[1.625rem] max-[360px]:text-2xl sm:text-xl md:text-xl lg:text-2xl xl:text-3xl leading-tight hover:underline font-semibold"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {title}
+                        </a>
                     ) : (
                         <CardTitle className="text-[1.625rem] max-[360px]:text-2xl sm:text-xl md:text-xl lg:text-2xl xl:text-3xl leading-tight">
                             {title}
