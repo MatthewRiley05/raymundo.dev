@@ -21,9 +21,10 @@ export function ProjectFlavorFlickBack() {
     return (
         <ExperienceCardBack
             highlights={[
-                "Developed a Material Design Flutter app that parses an OpenRice user's public bookmarks and presents restaurants as swipeable cards, sorted by proximity via device location and Google Maps API.",
+                "Developed a Flutter mobile app that parses public OpenRice bookmarks and converts saved restaurants into swipeable Material Design cards.",
+                "Integrated Google Maps API and native device location services to sort restaurant options by real-time proximity.",
             ]}
-            images={[{ src: "/Gallery/FlavorFlick/FlavorFlick.png", alt: "FlavorFlick Home" }]}
+            images={[{ src: "/Gallery/FlavorFlick/FlavorFlick.webp", alt: "FlavorFlick Home" }]}
             cardLabel="Project Experience"
         />
     );

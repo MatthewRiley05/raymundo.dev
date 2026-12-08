@@ -8,7 +8,7 @@ export function ProjectMorphePatchesFront() {
         <ExperienceCardFront
             title="Morphe Patches"
             link="https://github.com/MatthewRiley05/Machu-Morphe-Patches"
-            subtitle=""
+            subtitle="Open-Source Contributor"
             date="November 2026"
             location="Hong Kong SAR"
             tags={["Android", "Java", "Kotlin", "Decompile", "Patch", "Reverse Engineering"]}
@@ -28,8 +28,8 @@ export function ProjectMorphePatchesBack() {
                     type: "video",
                     src: "/Gallery/Morphe/Morphe.mp4",
                     poster: "/Gallery/Morphe/poster.jpg",
-                    width: 1344,
-                    height: 2992,
+                    width: 574,
+                    height: 1280,
                     alt: "Morphe Patches",
                 },
             ]}

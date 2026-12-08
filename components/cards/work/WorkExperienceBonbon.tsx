@@ -25,7 +25,7 @@ export function WorkExperienceBonbonBack() {
                 "Programmed embedded software for an educational robot car, linking hardware and interactive logic.",
                 "Designed scalable algorithms for real-time drone coordinates across variable fleet formations.",
             ]}
-            images={[{ src: "/Gallery/Bonbon/Drone_Coordinate_System.png", alt: "Drone Coordinate System" }]}
+            images={[{ src: "/Gallery/Bonbon/Drone_Coordinate_System.webp", alt: "Drone Coordinate System" }]}
             cardLabel="Work Experience"
         />
     );
