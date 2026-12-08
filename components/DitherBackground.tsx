@@ -14,6 +14,7 @@ export default function DitherBackground() {
                 enableMouseInteraction={false}
                 mouseRadius={0.3}
                 colorNum={40}
+                pixelSize={3}
                 waveAmplitude={0.25}
                 waveFrequency={2.5}
                 waveSpeed={0.01}
