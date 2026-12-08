@@ -2,14 +2,25 @@
 
 import CardFrame from "@/components/stack/CardFrame";
 import CardStack from "@/components/stack/CardStack";
-import { getCards } from "@/components/cards/registry";
+import type { StackCard } from "@/components/stack/types";
 
-const cards = getCards();
+type Props = {
+    cards: StackCard[];
+    activeIndex: number;
+    onActiveIndexChange: (index: number) => void;
+    onUserInteract: () => void;
+};
 
-export default function BusinessCard() {
+export default function BusinessCard({ cards, activeIndex, onActiveIndexChange, onUserInteract }: Props) {
     return (
         <CardFrame>
-            <CardStack cards={cards} maxVisible={3} />
+            <CardStack
+                cards={cards}
+                maxVisible={3}
+                activeIndex={activeIndex}
+                onActiveIndexChange={onActiveIndexChange}
+                onUserInteract={onUserInteract}
+            />
         </CardFrame>
     );
 }
