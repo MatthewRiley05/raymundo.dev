@@ -1,11 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import Lightbox from "yet-another-react-lightbox";
-import Video from "yet-another-react-lightbox/plugins/video";
-import "yet-another-react-lightbox/styles.css";
+import { MdOpenInFull, MdPlayArrow } from "react-icons/md";
 import SimpleCardLayout from "@/components/stack/SimpleCardLayout";
 import { TEXT_SIZE, STACK_SIZE } from "@/components/stack/cardSpacing";
+
+const ExperienceLightbox = dynamic(() => import("./ExperienceLightbox"), { ssr: false });
 
 export type Media =
     | { type?: "image"; src: string; alt?: string }
@@ -28,6 +29,7 @@ type Props = {
 export default function ExperienceCardBack({ highlights, images = [], cardLabel = "Experience" }: Props) {
     const [open, setOpen] = useState(false);
     const media = images[0];
+    const extraCount = images.length - 1;
 
     // Native sizing (not next/image `fill`) keeps the element the exact size of the
     // visible pixels, so the click target stays tight and taps on the empty space
@@ -35,33 +37,52 @@ export default function ExperienceCardBack({ highlights, images = [], cardLabel 
     // Phones use the same no-crop sizing inside a shorter preview band.
     const mediaClassName = "block h-auto w-auto max-h-full max-w-full cursor-pointer rounded-md";
 
-    const mediaNode = !media ? null : media.type === "video" ? (
-        <video
-            src={media.src}
-            poster={media.poster}
-            aria-label={media.alt ?? "video"}
-            muted
-            loop
-            autoPlay
-            playsInline
-            preload="none"
-            onClick={(e) => {
-                e.stopPropagation();
-                setOpen(true);
-            }}
-            className={mediaClassName}
-        />
-    ) : (
-        // eslint-disable-next-line @next/next/no-img-element -- see mediaClassName note above
-        <img
-            src={media.src}
-            alt={media.alt ?? "screenshot"}
-            onClick={(e) => {
-                e.stopPropagation();
-                setOpen(true);
-            }}
-            className={mediaClassName}
-        />
+    const openLightbox = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        setOpen(true);
+    };
+
+    const mediaNode = !media ? null : (
+        <div
+            data-no-flip
+            onClick={openLightbox}
+            className="group relative inline-flex max-h-full max-w-full cursor-pointer items-center justify-center overflow-hidden rounded-md"
+        >
+            {media.type === "video" ? (
+                <video
+                    src={media.src}
+                    poster={media.poster}
+                    aria-label={media.alt ?? "video"}
+                    muted
+                    loop
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    className={mediaClassName}
+                />
+            ) : (
+                // eslint-disable-next-line @next/next/no-img-element -- see mediaClassName note above
+                <img src={media.src} alt={media.alt ?? "screenshot"} loading="lazy" className={mediaClassName} />
+            )}
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-1.5 bottom-1.5 inline-flex items-center gap-1 rounded bg-background/80 px-1.5 py-0.5 font-mono text-[0.625rem] text-foreground backdrop-blur-xs border border-border/60 opacity-85 group-hover:opacity-100 transition-opacity"
+            >
+                {media.type === "video" ? (
+                    <>
+                        <MdPlayArrow className="size-3" />
+                        <span>Video</span>
+                    </>
+                ) : extraCount > 0 ? (
+                    <>
+                        <MdOpenInFull className="size-2.5" />
+                        <span>+{extraCount}</span>
+                    </>
+                ) : (
+                    <MdOpenInFull className="size-2.5" />
+                )}
+            </span>
+        </div>
     );
 
     return (
@@ -87,25 +108,7 @@ export default function ExperienceCardBack({ highlights, images = [], cardLabel 
                 bottomRight={<span>Back</span>}
             />
 
-            <div onClick={(e) => e.stopPropagation()}>
-                <Lightbox
-                    open={open}
-                    close={() => setOpen(false)}
-                    plugins={[Video]}
-                    slides={images.map((item) =>
-                        item.type === "video"
-                            ? {
-                                  type: "video" as const,
-                                  width: item.width,
-                                  height: item.height,
-                                  poster: item.poster,
-                                  sources: [{ src: item.src, type: "video/mp4" }],
-                              }
-                            : { src: item.src, alt: item.alt },
-                    )}
-                    controller={{ closeOnBackdropClick: true }}
-                />
-            </div>
+            {open && <ExperienceLightbox open={open} close={() => setOpen(false)} images={images} />}
         </>
     );
 }

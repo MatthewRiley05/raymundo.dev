@@ -41,7 +41,7 @@ function PreviewLinkCard({
     width = 240,
     height = 135,
     deviceScaleFactor = 1,
-    colorScheme = "light",
+    colorScheme = "dark",
     ...props
 }: PreviewLinkCardProps) {
     const imageSrc =
@@ -57,17 +57,6 @@ function PreviewLinkCard({
             "viewport.width": width * 3,
             "viewport.height": height * 3,
         })}`;
-
-    React.useEffect(() => {
-        const link = document.createElement("link");
-        link.rel = "preload";
-        link.as = "image";
-        link.href = imageSrc;
-        document.head.appendChild(link);
-        return () => {
-            document.head.removeChild(link);
-        };
-    }, [imageSrc]);
 
     return (
         <PreviewLinkCardProvider value={{ href, src: imageSrc, width, height }}>
@@ -164,7 +153,8 @@ type PreviewLinkCardImageProps = Omit<React.ComponentProps<"img">, "src" | "widt
 function PreviewLinkCardImage({ alt = "preview image", ...props }: PreviewLinkCardImageProps) {
     const { src, width, height } = usePreviewLinkCard();
 
-    return <img src={src} width={width} height={height} alt={alt} {...props} />;
+    // eslint-disable-next-line @next/next/no-img-element -- external dynamic screenshot URL from Microlink
+    return <img src={src} width={width} height={height} alt={alt} loading="lazy" {...props} />;
 }
 
 type PreviewLinkCardArrowProps = HoverCardArrowPropsPrimitive;
