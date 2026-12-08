@@ -85,7 +85,7 @@ export default function HomeCardBack() {
                             <li>
                                 <a
                                     className=""
-                                    href="https://www.linkedin.com/"
+                                    href="https://www.linkedin.com/in/matthewriley05/"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
