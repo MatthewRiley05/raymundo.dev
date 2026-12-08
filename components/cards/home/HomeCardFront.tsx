@@ -96,8 +96,8 @@ export default function HomeCardFront() {
                     </HyperText>
 
                     <p className={TEXT_SIZE.homeBody}>
-                        <span className="font-medium">Now:</span> Building practical tools in sustainability &amp;
-                        circular tech
+                        <span className="font-medium">Now: </span> Building practical tech in sustainability &amp;
+                        circular economies
                     </p>
                 </div>
             }
