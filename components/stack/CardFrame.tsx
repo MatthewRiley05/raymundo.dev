@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import Tilt from "react-parallax-tilt";
 import { cn } from "@/lib/utils";
 
@@ -17,8 +19,22 @@ export default function CardFrame({
     className?: string;
     tiltEnabled?: boolean;
 }) {
+    const prefersReducedMotion = useReducedMotion();
+    const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+    useEffect(() => {
+        const mq = window.matchMedia("(pointer: coarse)");
+        const update = () => setIsTouchDevice(mq.matches);
+        update();
+        mq.addEventListener("change", update);
+        return () => mq.removeEventListener("change", update);
+    }, []);
+
     const frameClass = cn(FRAME_CLASS, className);
-    if (!tiltEnabled) return <div className={frameClass}>{children}</div>;
+    if (!tiltEnabled || prefersReducedMotion || isTouchDevice) {
+        return <div className={frameClass}>{children}</div>;
+    }
+
     return (
         <Tilt
             tiltReverse

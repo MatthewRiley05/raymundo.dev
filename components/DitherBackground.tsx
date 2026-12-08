@@ -1,13 +1,16 @@
 "use client";
 
+import { useReducedMotion } from "motion/react";
 import Dither from "@/components/ui/Dither";
 
 export default function DitherBackground() {
+    const prefersReducedMotion = useReducedMotion();
+
     return (
         <div className="absolute inset-0 w-full h-full" aria-hidden="true">
             <Dither
                 waveColor={[0.5, 0.5, 0.5]}
-                disableAnimation={false}
+                disableAnimation={Boolean(prefersReducedMotion)}
                 enableMouseInteraction={false}
                 mouseRadius={0.3}
                 colorNum={40}
