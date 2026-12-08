@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MdCheck, MdContentCopy } from "react-icons/md";
+import { MdCheck } from "react-icons/md";
 import {
     PreviewLinkCard,
     PreviewLinkCardContent,
@@ -53,29 +53,24 @@ export default function HomeCardBack() {
                         <div className={"font-mono uppercase tracking-[0.22em] leading-none " + TEXT_SIZE.label}>
                             Email
                         </div>
-                        <div className={TEXT_SIZE.frontBody + " inline-flex items-center gap-1.5"}>
-                            <a href={`mailto:${EMAIL}`} className="font-medium underline hover:text-foreground/80">
-                                {EMAIL}
-                            </a>
-                            <button
-                                type="button"
-                                onClick={handleCopyEmail}
-                                aria-label={copied ? "Email copied" : "Copy email address"}
-                                title={copied ? "Copied!" : "Copy email"}
-                                className="inline-flex items-center gap-1 rounded p-0.5 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                            >
-                                {copied ? (
-                                    <MdCheck className="size-[1em] text-emerald-400" />
-                                ) : (
-                                    <MdContentCopy className="size-[0.95em]" />
-                                )}
-                                {copied && (
-                                    <span className="font-mono text-[0.75em] uppercase tracking-wider text-emerald-400">
-                                        Copied
-                                    </span>
-                                )}
-                            </button>
-                        </div>
+                        <button
+                            type="button"
+                            onClick={handleCopyEmail}
+                            aria-label={copied ? "Email copied" : "Copy email address"}
+                            title={copied ? "Copied!" : "Click to copy email"}
+                            className={
+                                TEXT_SIZE.frontBody +
+                                " inline-flex items-center gap-1.5 font-medium underline hover:text-foreground/80 cursor-pointer"
+                            }
+                        >
+                            <span>{EMAIL}</span>
+                            {copied && (
+                                <span className="inline-flex items-center gap-0.5 no-underline font-mono text-[0.75em] uppercase tracking-wider text-emerald-400">
+                                    <MdCheck className="size-[1.15em]" aria-hidden="true" />
+                                    Copied
+                                </span>
+                            )}
+                        </button>
                     </div>
 
                     <div>
