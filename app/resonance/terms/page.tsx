@@ -45,9 +45,7 @@ export default function ResonanceTermsPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">
-                            2. Informational Weather Disclaimer
-                        </h2>
+                        <h2 className="text-base font-semibold text-foreground">2. Informational Weather Disclaimer</h2>
                         <p>
                             Weather forecasts, radar imagery, air quality readings, astronomical calculations, and
                             severe weather advisories displayed in Resonance Weather are provided for{" "}

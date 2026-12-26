@@ -51,11 +51,11 @@ export default function ResonancePrivacyPage() {
                         </h2>
                         <ul className="list-disc space-y-2 pl-5">
                             <li>
-                                <strong className="font-medium text-foreground">Location Data (Optional):</strong>{" "}
-                                With your permission, Resonance Weather accesses your device&apos;s approximate or
-                                precise location solely to fetch local forecasts, weather advisories, air quality, and
-                                map radar centered on your area. You may revoke location permission at any time in
-                                Android Settings and use saved cities instead.
+                                <strong className="font-medium text-foreground">Location Data (Optional):</strong> With
+                                your permission, Resonance Weather accesses your device&apos;s approximate or precise
+                                location solely to fetch local forecasts, weather advisories, air quality, and map radar
+                                centered on your area. You may revoke location permission at any time in Android
+                                Settings and use saved cities instead.
                             </li>
                             <li>
                                 <strong className="font-medium text-foreground">
