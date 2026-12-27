@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { MdOpenInFull, MdPlayArrow } from "react-icons/md";
 import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
 import SimpleCardLayout from "@/components/stack/SimpleCardLayout";
 import { TEXT_SIZE, STACK_SIZE } from "@/components/stack/cardSpacing";
 
@@ -116,26 +117,19 @@ export default function ExperienceCardBack({
                             </ul>
 
                             {links.length > 0 && (
-                                <div className="flex flex-wrap gap-2 pl-4 sm:pl-5" data-no-flip>
+                                <ButtonGroup className="pl-4 sm:pl-5" data-no-flip>
                                     {links.map((item) => (
                                         <Button
                                             key={item.href}
-                                            variant="secondary"
-                                            size="sm"
+                                            variant="outline"
                                             asChild
                                             data-no-flip
-                                            className="h-7 rounded-md px-2.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
                                             onClick={(e) => e.stopPropagation()}
                                         >
-                                            <Link href={item.href}>
-                                                {item.label}
-                                                <span aria-hidden="true" className="text-[0.75rem] leading-none">
-                                                    ↗
-                                                </span>
-                                            </Link>
+                                            <Link href={item.href}>{item.label}</Link>
                                         </Button>
                                     ))}
-                                </div>
+                                </ButtonGroup>
                             )}
                         </div>
 
