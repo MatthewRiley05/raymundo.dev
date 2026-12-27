@@ -51,7 +51,7 @@ export default function ResonancePrivacyPage() {
                         </h2>
                         <ul className="list-disc space-y-2 pl-5">
                             <li>
-                                <strong className="font-medium text-foreground">Location Data (Optional):</strong>{" "}With
+                                <strong className="font-medium text-foreground">Location Data (Optional):</strong> With
                                 your permission, Resonance Weather accesses your device&apos;s approximate or precise
                                 location solely to fetch local forecasts, weather advisories, air quality, and map radar
                                 centered on your area. You may revoke location permission at any time in Android
@@ -97,7 +97,7 @@ export default function ResonancePrivacyPage() {
                                 Open-Meteo BYOK endpoint, or MET Norway as a global fallback.
                             </li>
                             <li>
-                                <strong className="font-medium text-foreground">Mapbox:</strong>{" "}Provides interactive 3D
+                                <strong className="font-medium text-foreground">Mapbox:</strong> Provides interactive 3D
                                 map rendering and location search. Mapbox may collect anonymized SDK telemetry in
                                 accordance with the{" "}
                                 <a
@@ -114,20 +114,18 @@ export default function ResonancePrivacyPage() {
                                 <strong className="font-medium text-foreground">
                                     Cloudflare Workers (API &amp; Radar Tile Proxy):
                                 </strong>{" "}
-                                Weather radar and cloud tiles from Rainbow.ai and Xweather, as well as selected
-                                regional weather agency requests (AEMET, CWA, Met Office, and M&eacute;t&eacute;o-France),
-                                are routed through a Cloudflare Worker to protect API credentials and cache responses
-                                at the edge. No user accounts or persistent location histories are stored by the proxy.
+                                Weather radar and cloud tiles from Rainbow.ai and Xweather, as well as selected regional
+                                weather agency requests (AEMET, CWA, Met Office, and M&eacute;t&eacute;o-France), are
+                                routed through a Cloudflare Worker to protect API credentials and cache responses at the
+                                edge. No user accounts or persistent location histories are stored by the proxy.
                             </li>
                             <li>
-                                <strong className="font-medium text-foreground">Google Play Billing:</strong>{" "}Resonance
+                                <strong className="font-medium text-foreground">Google Play Billing:</strong> Resonance
                                 Pro subscriptions and one-time lifetime purchases are processed entirely by Google Play.
                                 We never see or store your payment card details.
                             </li>
                             <li>
-                                <strong className="font-medium text-foreground">
-                                    Advertising (Free Tier):
-                                </strong>{" "}
+                                <strong className="font-medium text-foreground">Advertising (Free Tier):</strong>{" "}
                                 Free-tier users may be shown a single inline native advertisement served by Google
                                 AdMob. AdMob may use advertising identifiers and consent signals as described in{" "}
                                 <a
@@ -144,7 +142,9 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-left text-base font-semibold text-foreground">4. Data Retention &amp; Deletion</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">
+                            4. Data Retention &amp; Deletion
+                        </h2>
                         <p>
                             Because Resonance Weather does not create accounts or store personal profiles on developer
                             servers, you can delete all locally stored data at any time by tapping{" "}
@@ -154,7 +154,9 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-left text-base font-semibold text-foreground">5. Children&apos;s Privacy</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">
+                            5. Children&apos;s Privacy
+                        </h2>
                         <p>
                             Resonance Weather is a general-audience utility app and is not directed to children under
                             13. We do not knowingly collect personal information from children.
