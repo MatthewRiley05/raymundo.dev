@@ -13,6 +13,10 @@ import { default as SkillsCardFront } from "@/components/cards/skills/SkillsCard
 import { WorkExperienceBonbonBack, WorkExperienceBonbonFront } from "@/components/cards/work/WorkExperienceBonbon";
 import { WorkExperienceExpBack, WorkExperienceExpFront } from "@/components/cards/work/WorkExperienceExp";
 import { ProjectMorphePatchesBack, ProjectMorphePatchesFront } from "./projects/ProjectExperienceMorphePatches";
+import {
+    ProjectResonanceWeatherBack,
+    ProjectResonanceWeatherFront,
+} from "./projects/ProjectExperienceResonanceWeather";
 import { WorkExperienceTapAwayBack, WorkExperienceTapAwayFront } from "./work/WorkExperienceTapAway";
 
 export function getCards(): StackCard[] {
@@ -21,6 +25,12 @@ export function getCards(): StackCard[] {
         { id: "work-exp-1", section: "experience", Front: WorkExperienceTapAwayFront, Back: WorkExperienceTapAwayBack },
         { id: "work-exp-2", section: "experience", Front: WorkExperienceExpFront, Back: WorkExperienceExpBack },
         { id: "work-exp-3", section: "experience", Front: WorkExperienceBonbonFront, Back: WorkExperienceBonbonBack },
+        {
+            id: "project-exp-resonance",
+            section: "projects",
+            Front: ProjectResonanceWeatherFront,
+            Back: ProjectResonanceWeatherBack,
+        },
         { id: "project-exp-1", section: "projects", Front: ProjectCathayFront, Back: ProjectCathayBack },
         { id: "project-exp-2", section: "projects", Front: ProjectAstraFront, Back: ProjectAstraBack },
         { id: "project-exp-3", section: "projects", Front: ProjectFlavorFlickFront, Back: ProjectFlavorFlickBack },
