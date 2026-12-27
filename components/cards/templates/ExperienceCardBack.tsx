@@ -35,12 +35,7 @@ type Props = {
     cardLabel?: string;
 };
 
-export default function ExperienceCardBack({
-    highlights,
-    images = [],
-    links = [],
-    cardLabel = "Experience",
-}: Props) {
+export default function ExperienceCardBack({ highlights, images = [], links = [], cardLabel = "Experience" }: Props) {
     const [open, setOpen] = useState(false);
     const media = images[0];
     const extraCount = images.length - 1;

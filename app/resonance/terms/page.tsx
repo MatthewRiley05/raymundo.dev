@@ -45,7 +45,9 @@ export default function ResonanceTermsPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-left text-base font-semibold text-foreground">2. Informational Weather Disclaimer</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">
+                            2. Informational Weather Disclaimer
+                        </h2>
                         <p>
                             Weather forecasts, radar imagery, air quality readings, astronomical calculations, and
                             severe weather advisories displayed in Resonance Weather are provided for{" "}
@@ -66,7 +68,7 @@ export default function ResonanceTermsPage() {
                         </h2>
                         <ul className="list-disc space-y-2 pl-5">
                             <li>
-                                <strong className="font-medium text-foreground">Plans:</strong>{" "}Resonance Pro is offered
+                                <strong className="font-medium text-foreground">Plans:</strong> Resonance Pro is offered
                                 as a recurring Monthly or Yearly subscription, or as a one-time Lifetime purchase via
                                 Google Play Billing.
                             </li>
@@ -91,7 +93,7 @@ export default function ResonanceTermsPage() {
                                 Upgrading to Resonance Pro removes all advertisements across the app.
                             </li>
                             <li>
-                                <strong className="font-medium text-foreground">Refunds:</strong>{" "}All payments and
+                                <strong className="font-medium text-foreground">Refunds:</strong> All payments and
                                 refund requests are processed by Google Play in accordance with Google Play&apos;s
                                 refund policies.
                             </li>
@@ -105,11 +107,11 @@ export default function ResonanceTermsPage() {
                         <p>
                             Resonance Weather depends on third-party data providers including 17 official regional
                             meteorological agencies (AEMET, BMKG, CWA, DMI, DWD via Bright Sky, ECCC, GeoSphere, HKO
-                            paired with HK EPD, IMGW-PIB, IPMA, JMA, LHMT, MET Malaysia, Met Office, M&eacute;t&eacute;o-France,
-                            NEA, and NOAA / National Weather Service), optional user-supplied Open-Meteo BYOK endpoints,
-                            MET Norway as a global fallback, Mapbox, Rainbow.ai, and Xweather. We may modify,
-                            substitute, or discontinue specific data layers or providers at any time to maintain
-                            reliability and sustainability.
+                            paired with HK EPD, IMGW-PIB, IPMA, JMA, LHMT, MET Malaysia, Met Office,
+                            M&eacute;t&eacute;o-France, NEA, and NOAA / National Weather Service), optional
+                            user-supplied Open-Meteo BYOK endpoints, MET Norway as a global fallback, Mapbox,
+                            Rainbow.ai, and Xweather. We may modify, substitute, or discontinue specific data layers or
+                            providers at any time to maintain reliability and sustainability.
                         </p>
                     </section>
 
@@ -122,7 +124,9 @@ export default function ResonanceTermsPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-left text-base font-semibold text-foreground">6. Limitation of Liability</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">
+                            6. Limitation of Liability
+                        </h2>
                         <p>
                             Resonance Weather is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without
                             warranties of any kind. To the maximum extent permitted by applicable law, the developer is
