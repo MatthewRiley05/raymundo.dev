@@ -26,6 +26,9 @@ export function ProjectResonanceWeatherFront() {
                 "DataStore",
                 "Google Play Billing",
                 "AdMob",
+                "AI Agents",
+                "AI Orchestration",
+                "AI CLI",
             ]}
             cardLabel="Project Experience"
         />

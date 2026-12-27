@@ -120,13 +120,19 @@ export default function ExperienceCardBack({
                                     {links.map((item) => (
                                         <Button
                                             key={item.href}
-                                            variant="outline"
+                                            variant="secondary"
                                             size="sm"
                                             asChild
                                             data-no-flip
+                                            className="h-7 rounded-md px-2.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
                                             onClick={(e) => e.stopPropagation()}
                                         >
-                                            <Link href={item.href}>{item.label}</Link>
+                                            <Link href={item.href}>
+                                                {item.label}
+                                                <span aria-hidden="true" className="text-[0.75rem] leading-none">
+                                                    ↗
+                                                </span>
+                                            </Link>
                                         </Button>
                                     ))}
                                 </div>
