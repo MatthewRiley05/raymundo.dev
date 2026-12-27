@@ -122,6 +122,8 @@ export default function ExperienceCardBack({
                                         <Button
                                             key={item.href}
                                             variant="outline"
+                                            size="sm"
+                                            className={TEXT_SIZE.meta}
                                             asChild
                                             data-no-flip
                                             onClick={(e) => e.stopPropagation()}
