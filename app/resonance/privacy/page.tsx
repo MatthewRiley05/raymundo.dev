@@ -35,9 +35,9 @@ export default function ResonancePrivacyPage() {
                     </CardDescription>
                 </CardHeader>
 
-                <CardContent className="space-y-8 text-sm leading-relaxed text-muted-foreground">
+                <CardContent className="space-y-8 text-justify text-sm leading-relaxed text-muted-foreground">
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">1. Overview</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">1. Overview</h2>
                         <p>
                             Resonance Weather is an independent Android weather application developed by Matthew
                             Raymundo. Your privacy matters: the app requires no user account, does not maintain a user
@@ -46,12 +46,12 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">
+                        <h2 className="text-left text-base font-semibold text-foreground">
                             2. Information We Access &amp; How It Is Used
                         </h2>
                         <ul className="list-disc space-y-2 pl-5">
                             <li>
-                                <strong className="font-medium text-foreground">Location Data (Optional):</strong> With
+                                <strong className="font-medium text-foreground">Location Data (Optional):</strong>{" "}With
                                 your permission, Resonance Weather accesses your device&apos;s approximate or precise
                                 location solely to fetch local forecasts, weather advisories, air quality, and map radar
                                 centered on your area. You may revoke location permission at any time in Android
@@ -77,7 +77,7 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">
+                        <h2 className="text-left text-base font-semibold text-foreground">
                             3. Third-Party Services &amp; Data Processors
                         </h2>
                         <p>
@@ -97,7 +97,7 @@ export default function ResonancePrivacyPage() {
                                 Open-Meteo BYOK endpoint, or MET Norway as a global fallback.
                             </li>
                             <li>
-                                <strong className="font-medium text-foreground">Mapbox:</strong> Provides interactive 3D
+                                <strong className="font-medium text-foreground">Mapbox:</strong>{" "}Provides interactive 3D
                                 map rendering and location search. Mapbox may collect anonymized SDK telemetry in
                                 accordance with the{" "}
                                 <a
@@ -120,7 +120,7 @@ export default function ResonancePrivacyPage() {
                                 at the edge. No user accounts or persistent location histories are stored by the proxy.
                             </li>
                             <li>
-                                <strong className="font-medium text-foreground">Google Play Billing:</strong> Resonance
+                                <strong className="font-medium text-foreground">Google Play Billing:</strong>{" "}Resonance
                                 Pro subscriptions and one-time lifetime purchases are processed entirely by Google Play.
                                 We never see or store your payment card details.
                             </li>
@@ -144,7 +144,7 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">4. Data Retention &amp; Deletion</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">4. Data Retention &amp; Deletion</h2>
                         <p>
                             Because Resonance Weather does not create accounts or store personal profiles on developer
                             servers, you can delete all locally stored data at any time by tapping{" "}
@@ -154,7 +154,7 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">5. Children&apos;s Privacy</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">5. Children&apos;s Privacy</h2>
                         <p>
                             Resonance Weather is a general-audience utility app and is not directed to children under
                             13. We do not knowingly collect personal information from children.
@@ -162,7 +162,7 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">6. Changes to This Policy</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">6. Changes to This Policy</h2>
                         <p>
                             We may update this Privacy Policy as new features or weather providers are added. The
                             &ldquo;Last updated&rdquo; date above reflects the most recent revision.
@@ -170,7 +170,7 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">7. Contact</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">7. Contact</h2>
                         <p>
                             Questions or privacy requests can be sent to{" "}
                             <a
