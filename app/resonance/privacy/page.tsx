@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
 };
 
-const LAST_UPDATED = "December 26, 2026";
+const LAST_UPDATED = "December 27, 2026";
 
 export default function ResonancePrivacyPage() {
     return (
@@ -90,9 +90,11 @@ export default function ResonancePrivacyPage() {
                                 <strong className="font-medium text-foreground">
                                     Weather &amp; Air Quality Providers:
                                 </strong>{" "}
-                                MET Norway, Hong Kong Observatory (HKO), Hong Kong Environmental Protection Department
-                                (EPD), and the US National Weather Service (NOAA/NWS) receive coordinates solely to
-                                return weather and advisory data.
+                                Depending on your location, coordinates are sent solely to return weather, air quality,
+                                and advisory data from official regional agencies (AEMET, BMKG, CWA, DMI, DWD via Bright
+                                Sky, ECCC, GeoSphere, HKO paired with HK EPD, IMGW-PIB, IPMA, JMA, LHMT, MET Malaysia,
+                                Met Office, M&eacute;t&eacute;o-France, NEA, and NOAA/NWS), an optional user-configured
+                                Open-Meteo BYOK endpoint, or MET Norway as a global fallback.
                             </li>
                             <li>
                                 <strong className="font-medium text-foreground">Mapbox:</strong> Provides interactive 3D
@@ -110,11 +112,12 @@ export default function ResonancePrivacyPage() {
                             </li>
                             <li>
                                 <strong className="font-medium text-foreground">
-                                    Cloudflare Workers (Radar Tile Proxy):
+                                    Cloudflare Workers (API &amp; Radar Tile Proxy):
                                 </strong>{" "}
-                                Weather radar and cloud tiles from Rainbow.ai and Xweather are routed through a
-                                Cloudflare Worker to protect API credentials and cache public map tiles at the edge. No
-                                user accounts or persistent location histories are stored by the proxy.
+                                Weather radar and cloud tiles from Rainbow.ai and Xweather, as well as selected
+                                regional weather agency requests (AEMET, CWA, Met Office, and M&eacute;t&eacute;o-France),
+                                are routed through a Cloudflare Worker to protect API credentials and cache responses
+                                at the edge. No user accounts or persistent location histories are stored by the proxy.
                             </li>
                             <li>
                                 <strong className="font-medium text-foreground">Google Play Billing:</strong> Resonance
@@ -123,7 +126,7 @@ export default function ResonancePrivacyPage() {
                             </li>
                             <li>
                                 <strong className="font-medium text-foreground">
-                                    Advertising (Free Tier, When Enabled):
+                                    Advertising (Free Tier):
                                 </strong>{" "}
                                 Free-tier users may be shown a single inline native advertisement served by Google
                                 AdMob. AdMob may use advertising identifiers and consent signals as described in{" "}

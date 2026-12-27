@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
 };
 
-const LAST_UPDATED = "December 26, 2026";
+const LAST_UPDATED = "December 27, 2026";
 
 export default function ResonanceTermsPage() {
     return (
@@ -86,6 +86,11 @@ export default function ResonanceTermsPage() {
                                 purchasing Google Play account.
                             </li>
                             <li>
+                                <strong className="font-medium text-foreground">Advertising &amp; Free Tier:</strong>{" "}
+                                The free tier may display a single inline native advertisement served by Google AdMob.
+                                Upgrading to Resonance Pro removes all advertisements across the app.
+                            </li>
+                            <li>
                                 <strong className="font-medium text-foreground">Refunds:</strong> All payments and
                                 refund requests are processed by Google Play in accordance with Google Play&apos;s
                                 refund policies.
@@ -98,10 +103,13 @@ export default function ResonanceTermsPage() {
                             4. Service Availability &amp; Third-Party APIs
                         </h2>
                         <p>
-                            Resonance Weather depends on third-party data providers including MET Norway, Hong Kong
-                            Observatory (HKO), Hong Kong EPD, NOAA / National Weather Service, Mapbox, Rainbow.ai, and
-                            Xweather. We may modify, substitute, or discontinue specific data layers or providers at any
-                            time to maintain reliability and sustainability.
+                            Resonance Weather depends on third-party data providers including 17 official regional
+                            meteorological agencies (AEMET, BMKG, CWA, DMI, DWD via Bright Sky, ECCC, GeoSphere, HKO
+                            paired with HK EPD, IMGW-PIB, IPMA, JMA, LHMT, MET Malaysia, Met Office, M&eacute;t&eacute;o-France,
+                            NEA, and NOAA / National Weather Service), optional user-supplied Open-Meteo BYOK endpoints,
+                            MET Norway as a global fallback, Mapbox, Rainbow.ai, and Xweather. We may modify,
+                            substitute, or discontinue specific data layers or providers at any time to maintain
+                            reliability and sustainability.
                         </p>
                     </section>
 
