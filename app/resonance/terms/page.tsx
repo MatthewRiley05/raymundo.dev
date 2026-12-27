@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
 };
 
-const LAST_UPDATED = "December 26, 2026";
+const LAST_UPDATED = "December 27, 2026";
 
 export default function ResonanceTermsPage() {
     return (
@@ -35,9 +35,9 @@ export default function ResonanceTermsPage() {
                     </CardDescription>
                 </CardHeader>
 
-                <CardContent className="space-y-8 text-sm leading-relaxed text-muted-foreground">
+                <CardContent className="space-y-8 text-justify text-sm leading-relaxed text-muted-foreground">
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">1. Acceptance of Terms</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">1. Acceptance of Terms</h2>
                         <p>
                             By downloading, installing, or using Resonance Weather, you agree to these Terms of Service.
                             If you do not agree, please discontinue use and uninstall the application.
@@ -45,7 +45,9 @@ export default function ResonanceTermsPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">2. Informational Weather Disclaimer</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">
+                            2. Informational Weather Disclaimer
+                        </h2>
                         <p>
                             Weather forecasts, radar imagery, air quality readings, astronomical calculations, and
                             severe weather advisories displayed in Resonance Weather are provided for{" "}
@@ -61,7 +63,7 @@ export default function ResonanceTermsPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">
+                        <h2 className="text-left text-base font-semibold text-foreground">
                             3. Resonance Pro, Subscriptions &amp; Refunds
                         </h2>
                         <ul className="list-disc space-y-2 pl-5">
@@ -86,6 +88,11 @@ export default function ResonanceTermsPage() {
                                 purchasing Google Play account.
                             </li>
                             <li>
+                                <strong className="font-medium text-foreground">Advertising &amp; Free Tier:</strong>{" "}
+                                The free tier may display a single inline native advertisement served by Google AdMob.
+                                Upgrading to Resonance Pro removes all advertisements across the app.
+                            </li>
+                            <li>
                                 <strong className="font-medium text-foreground">Refunds:</strong> All payments and
                                 refund requests are processed by Google Play in accordance with Google Play&apos;s
                                 refund policies.
@@ -94,19 +101,22 @@ export default function ResonanceTermsPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">
+                        <h2 className="text-left text-base font-semibold text-foreground">
                             4. Service Availability &amp; Third-Party APIs
                         </h2>
                         <p>
-                            Resonance Weather depends on third-party data providers including MET Norway, Hong Kong
-                            Observatory (HKO), Hong Kong EPD, NOAA / National Weather Service, Mapbox, Rainbow.ai, and
-                            Xweather. We may modify, substitute, or discontinue specific data layers or providers at any
-                            time to maintain reliability and sustainability.
+                            Resonance Weather depends on third-party data providers including 17 official regional
+                            meteorological agencies (AEMET, BMKG, CWA, DMI, DWD via Bright Sky, ECCC, GeoSphere, HKO
+                            paired with HK EPD, IMGW-PIB, IPMA, JMA, LHMT, MET Malaysia, Met Office,
+                            M&eacute;t&eacute;o-France, NEA, and NOAA / National Weather Service), optional
+                            user-supplied Open-Meteo BYOK endpoints, MET Norway as a global fallback, Mapbox,
+                            Rainbow.ai, and Xweather. We may modify, substitute, or discontinue specific data layers or
+                            providers at any time to maintain reliability and sustainability.
                         </p>
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">5. Acceptable Use</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">5. Acceptable Use</h2>
                         <p>
                             You agree not to reverse-engineer, abuse, scrape, or excessively load the app&apos;s radar
                             proxy or third-party APIs outside normal use of the Resonance Weather application.
@@ -114,7 +124,9 @@ export default function ResonanceTermsPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">6. Limitation of Liability</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">
+                            6. Limitation of Liability
+                        </h2>
                         <p>
                             Resonance Weather is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without
                             warranties of any kind. To the maximum extent permitted by applicable law, the developer is
@@ -124,7 +136,7 @@ export default function ResonanceTermsPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">7. Contact</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">7. Contact</h2>
                         <p>
                             For support or questions regarding these Terms, contact{" "}
                             <a

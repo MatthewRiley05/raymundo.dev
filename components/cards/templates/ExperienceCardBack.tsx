@@ -1,8 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useState } from "react";
 import { MdOpenInFull, MdPlayArrow } from "react-icons/md";
+import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
 import SimpleCardLayout from "@/components/stack/SimpleCardLayout";
 import { TEXT_SIZE, STACK_SIZE } from "@/components/stack/cardSpacing";
 
@@ -20,13 +23,19 @@ export type Media =
           poster?: string;
       };
 
+export type CardLink = {
+    label: string;
+    href: string;
+};
+
 type Props = {
     highlights: string[];
     images?: Media[];
+    links?: CardLink[];
     cardLabel?: string;
 };
 
-export default function ExperienceCardBack({ highlights, images = [], cardLabel = "Experience" }: Props) {
+export default function ExperienceCardBack({ highlights, images = [], links = [], cardLabel = "Experience" }: Props) {
     const [open, setOpen] = useState(false);
     const media = images[0];
     const extraCount = images.length - 1;
@@ -91,11 +100,35 @@ export default function ExperienceCardBack({ highlights, images = [], cardLabel 
                 title="Highlights"
                 body={
                     <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden sm:grid sm:grid-cols-2 sm:gap-4">
-                        <ul className={"list-disc pl-4 sm:pl-5 " + STACK_SIZE.item + " font-medium " + TEXT_SIZE.meta}>
-                            {highlights.map((item) => (
-                                <li key={item}>{item}</li>
-                            ))}
-                        </ul>
+                        <div className="flex min-h-0 flex-col justify-between gap-3">
+                            <ul
+                                className={
+                                    "list-disc pl-4 sm:pl-5 " + STACK_SIZE.item + " font-medium " + TEXT_SIZE.meta
+                                }
+                            >
+                                {highlights.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+
+                            {links.length > 0 && (
+                                <ButtonGroup className="pl-4 sm:pl-5" data-no-flip>
+                                    {links.map((item) => (
+                                        <Button
+                                            key={item.href}
+                                            variant="outline"
+                                            size="sm"
+                                            className={TEXT_SIZE.meta}
+                                            asChild
+                                            data-no-flip
+                                            onClick={(e) => e.stopPropagation()}
+                                        >
+                                            <Link href={item.href}>{item.label}</Link>
+                                        </Button>
+                                    ))}
+                                </ButtonGroup>
+                            )}
+                        </div>
 
                         {mediaNode && (
                             <div className="relative w-full min-w-0 flex-1 min-h-10 overflow-hidden sm:h-full sm:min-h-0">

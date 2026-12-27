@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
 };
 
-const LAST_UPDATED = "December 26, 2026";
+const LAST_UPDATED = "December 27, 2026";
 
 export default function ResonancePrivacyPage() {
     return (
@@ -35,9 +35,9 @@ export default function ResonancePrivacyPage() {
                     </CardDescription>
                 </CardHeader>
 
-                <CardContent className="space-y-8 text-sm leading-relaxed text-muted-foreground">
+                <CardContent className="space-y-8 text-justify text-sm leading-relaxed text-muted-foreground">
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">1. Overview</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">1. Overview</h2>
                         <p>
                             Resonance Weather is an independent Android weather application developed by Matthew
                             Raymundo. Your privacy matters: the app requires no user account, does not maintain a user
@@ -46,7 +46,7 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">
+                        <h2 className="text-left text-base font-semibold text-foreground">
                             2. Information We Access &amp; How It Is Used
                         </h2>
                         <ul className="list-disc space-y-2 pl-5">
@@ -77,7 +77,7 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">
+                        <h2 className="text-left text-base font-semibold text-foreground">
                             3. Third-Party Services &amp; Data Processors
                         </h2>
                         <p>
@@ -90,9 +90,11 @@ export default function ResonancePrivacyPage() {
                                 <strong className="font-medium text-foreground">
                                     Weather &amp; Air Quality Providers:
                                 </strong>{" "}
-                                MET Norway, Hong Kong Observatory (HKO), Hong Kong Environmental Protection Department
-                                (EPD), and the US National Weather Service (NOAA/NWS) receive coordinates solely to
-                                return weather and advisory data.
+                                Depending on your location, coordinates are sent solely to return weather, air quality,
+                                and advisory data from official regional agencies (AEMET, BMKG, CWA, DMI, DWD via Bright
+                                Sky, ECCC, GeoSphere, HKO paired with HK EPD, IMGW-PIB, IPMA, JMA, LHMT, MET Malaysia,
+                                Met Office, M&eacute;t&eacute;o-France, NEA, and NOAA/NWS), an optional user-configured
+                                Open-Meteo BYOK endpoint, or MET Norway as a global fallback.
                             </li>
                             <li>
                                 <strong className="font-medium text-foreground">Mapbox:</strong> Provides interactive 3D
@@ -110,11 +112,12 @@ export default function ResonancePrivacyPage() {
                             </li>
                             <li>
                                 <strong className="font-medium text-foreground">
-                                    Cloudflare Workers (Radar Tile Proxy):
+                                    Cloudflare Workers (API &amp; Radar Tile Proxy):
                                 </strong>{" "}
-                                Weather radar and cloud tiles from Rainbow.ai and Xweather are routed through a
-                                Cloudflare Worker to protect API credentials and cache public map tiles at the edge. No
-                                user accounts or persistent location histories are stored by the proxy.
+                                Weather radar and cloud tiles from Rainbow.ai and Xweather, as well as selected regional
+                                weather agency requests (AEMET, CWA, Met Office, and M&eacute;t&eacute;o-France), are
+                                routed through a Cloudflare Worker to protect API credentials and cache responses at the
+                                edge. No user accounts or persistent location histories are stored by the proxy.
                             </li>
                             <li>
                                 <strong className="font-medium text-foreground">Google Play Billing:</strong> Resonance
@@ -122,9 +125,7 @@ export default function ResonancePrivacyPage() {
                                 We never see or store your payment card details.
                             </li>
                             <li>
-                                <strong className="font-medium text-foreground">
-                                    Advertising (Free Tier, When Enabled):
-                                </strong>{" "}
+                                <strong className="font-medium text-foreground">Advertising (Free Tier):</strong>{" "}
                                 Free-tier users may be shown a single inline native advertisement served by Google
                                 AdMob. AdMob may use advertising identifiers and consent signals as described in{" "}
                                 <a
@@ -141,7 +142,9 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">4. Data Retention &amp; Deletion</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">
+                            4. Data Retention &amp; Deletion
+                        </h2>
                         <p>
                             Because Resonance Weather does not create accounts or store personal profiles on developer
                             servers, you can delete all locally stored data at any time by tapping{" "}
@@ -151,7 +154,9 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">5. Children&apos;s Privacy</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">
+                            5. Children&apos;s Privacy
+                        </h2>
                         <p>
                             Resonance Weather is a general-audience utility app and is not directed to children under
                             13. We do not knowingly collect personal information from children.
@@ -159,7 +164,7 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">6. Changes to This Policy</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">6. Changes to This Policy</h2>
                         <p>
                             We may update this Privacy Policy as new features or weather providers are added. The
                             &ldquo;Last updated&rdquo; date above reflects the most recent revision.
@@ -167,7 +172,7 @@ export default function ResonancePrivacyPage() {
                     </section>
 
                     <section className="space-y-2.5">
-                        <h2 className="text-base font-semibold text-foreground">7. Contact</h2>
+                        <h2 className="text-left text-base font-semibold text-foreground">7. Contact</h2>
                         <p>
                             Questions or privacy requests can be sent to{" "}
                             <a
